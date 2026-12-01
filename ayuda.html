@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CubiTec: reserva de cubículos de estudio en la Biblioteca Tecsup.">
+    <title>Ayuda | CubiTec</title>
+    <link rel="icon" type="image/png" href="img/logo-tecsup.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand barra-superior" aria-label="Barra superior">
+        <a href="inicio.html" class="marca-superior">
+            <img src="img/logo-tecsup.png" alt="Logo Tecsup">
+            <div>
+                <strong>CubiTec</strong>
+                <small>Biblioteca Tecsup</small>
+            </div>
+        </a>
+        <div class="lado-derecho-barra">
+            <div class="etiqueta-estado-barra">
+                <span class="punto-verde-barra"></span>
+                <span>Biblioteca abierta</span>
+            </div>
+            <button type="button" id="btn-abrir-cerrar" class="btn-cerrar-sesion">Cerrar sesión</button>
+            <button type="button" id="btn-hamburguesa" class="btn-hamburguesa" aria-label="Mostrar u ocultar menú" title="Mostrar u ocultar menú">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    <div class="contenedor-principal">
+        <div id="fondo-oscuro" class="fondo-oscuro-movil"></div>
+        <aside id="sidebar" class="sidebar">
+            <nav class="menu-lateral">
+                <ul>
+                    <li><a href="inicio.html"><svg class="icono-svg" viewBox="0 0 24 24"><path d="M12 3L3 10.5V21h6v-6h6v6h6V10.5L12 3z"/></svg><span>Inicio</span></a></li>
+                    <li><a href="cubiculos.html"><svg class="icono-svg" viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg><span>Cubículos</span></a></li>
+                    <li><a href="reservar.html"><svg class="icono-svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 11h-5V7h2v4h3v2z"/></svg><span>Reservar</span></a></li>
+                    <li><a href="mis-reservas.html"><svg class="icono-svg" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 012 2v16l-8-4-8 4V5a2 2 0 012-2z"/></svg><span>Mis reservas</span></a></li>
+                    <li><a href="ayuda.html" class="activo"><svg class="icono-svg" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v10a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2z"/></svg><span>Ayuda</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+        <div id="zona-derecha" class="zona-derecha">
+            <main class="contenido">
+                <header class="titulo-pagina">
+                    <h1>Centro de ayuda</h1>
+                    <p>Resuelve tus dudas o envíanos una consulta directa.</p>
+                </header>
+
+                <div class="columnas-dos">
+                    <section>
+                        <h2 style="margin-bottom: 14px; font-size: 18px;">Preguntas frecuentes</h2>
+                        <div class="acordeon-faq">
+                            <details open>
+                                <summary>¿Cuánto tiempo puedo usar un cubículo?</summary>
+                                <p>Hasta 2 horas por reserva. Si hay cubículos libres, puedes hacer otra reserva al terminar.</p>
+                            </details>
+                            <details>
+                                <summary>¿Cómo cancelo una reserva?</summary>
+                                <p>Puedes cancelar una reserva desde la sección <a href="mis-reservas.html" class="link-normal">Mis reservas</a>, antes de que empiecen.</p>
+                            </details>
+                            <details>
+                                <summary>¿Qué pasa si llego tarde?</summary>
+                                <p>Si no llegas durante los primeros 10 minutos, la reserva se libera.</p>
+                            </details>
+                            <details>
+                                <summary>¿Puedo reservar para un grupo?</summary>
+                                <p>Sí. Cada cubículo admite grupos de hasta 6 personas.</p>
+                            </details>
+                        </div>
+                    </section>
+
+                    <section class="caja-blanca">
+                        <h2 style="margin-bottom: 14px; font-size: 18px;">Escríbenos</h2>
+                        <form id="form-contacto" action="#" method="get">
+                            <div class="campo">
+                                <label for="contacto-nombre">Nombre</label>
+                                <input name="contacto-nombre" id="contacto-nombre" type="text" required>
+                            </div>
+                            <div class="campo">
+                                <label for="contacto-correo">Correo institucional</label>
+                                <input name="contacto-correo" id="contacto-correo" type="email" placeholder="nombre@tecsup.edu.pe" pattern=".+@tecsup\.edu\.pe" title="Usa tu correo institucional de Tecsup (@tecsup.edu.pe)" required>
+                            </div>
+                            <div class="campo">
+                                <label for="contacto-mensaje">Mensaje</label>
+                                <textarea name="contacto-mensaje" id="contacto-mensaje" rows="5" maxlength="200" required></textarea>
+                            </div>
+                            <button type="submit" id="btn-enviar-consulta" class="btn btn-azul" style="width: 100%;" disabled>Enviar consulta</button>
+                        </form>
+                    </section>
+                </div>
+
+                <section class="seccion-mapa-biblioteca" aria-labelledby="titulo-mapa-biblioteca">
+                    <div class="mapa-encabezado">
+                        <div class="mapa-titulo-grupo">
+                            <span class="mapa-badge"><i class="bi bi-geo-alt-fill"></i> Mapa Interactivo del Campus</span>
+                            <h2 id="titulo-mapa-biblioteca">¿Cómo encontrar la Biblioteca Tecsup?</h2>
+                            <p>Explora el mapa interactivo (arrastra, haz zoom o cambia de vista) hasta el <strong>Pabellón 2 (Biblioteca Central)</strong>.</p>
+                        </div>
+                        <div class="mapa-acciones-rapidas">
+                            <button type="button" id="btn-centrar-biblioteca" class="btn-mapa-accion activo" title="Centrar vista en la Biblioteca">
+                                <i class="bi bi-crosshair"></i>
+                                <span>Centrar Biblioteca</span>
+                            </button>
+                            <button type="button" id="btn-toggle-ruta" class="btn-mapa-accion" aria-pressed="false" title="Mostrar ruta caminable desde la puerta principal">
+                                <i class="bi bi-sign-turn-right-fill"></i>
+                                <span>Trazar ruta</span>
+                            </button>
+                            <button type="button" id="btn-cambiar-capa" class="btn-mapa-accion" title="Alternar entre vista satelital y mapa de calles">
+                                <i class="bi bi-layers-fill"></i>
+                                <span>Vista Calles</span>
+                            </button>
+                            <button type="button" id="btn-toggle-guia" class="btn-mapa-accion" aria-expanded="false">
+                                <i class="bi bi-signpost-split-fill"></i>
+                                <span>Ver indicaciones</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="panel-guia-ruta" class="mapa-guia-panel" hidden>
+                        <div class="guia-pasos">
+                            <div class="guia-paso">
+                                <span class="paso-num">1</span>
+                                <div>
+                                    <strong>Ingreso Principal</strong>
+                                    <small>Av. Cascanueces 2221, Santa Anita</small>
+                                </div>
+                            </div>
+                            <div class="guia-paso">
+                                <span class="paso-num">2</span>
+                                <div>
+                                    <strong>Camina hacia el Pabellón 2</strong>
+                                    <small>Zona central del campus universitario</small>
+                                </div>
+                            </div>
+                            <div class="guia-paso">
+                                <span class="paso-num">3</span>
+                                <div>
+                                    <strong>Biblioteca Tecsup · CubiTec</strong>
+                                    <small>Primer nivel · Ingreso con carné o QR</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mapa-contenedor-interactivo" id="mapa-contenedor">
+                        <div id="mapa-interactivo-tecsup" role="application" aria-label="Mapa interactivo satelital del campus Tecsup señalando la Biblioteca en el Pabellón 2"></div>
+
+                        <!-- Barra flotante inferior con puntos de interés rápidos -->
+                        <div class="mapa-poi-barra" aria-label="Puntos de interés del campus">
+                            <button type="button" class="poi-chip activo" data-poi="biblioteca">
+                                <i class="bi bi-book-half"></i> Biblioteca (Pabellón 2)
+                            </button>
+                            <button type="button" class="poi-chip" data-poi="ingreso">
+                                <i class="bi bi-door-open-fill"></i> Ingreso Av. Cascanueces
+                            </button>
+                            <button type="button" class="poi-chip" data-poi="uber">
+                                <i class="bi bi-car-front-fill"></i> Paradero / Acceso
+                            </button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=-12.044975,-76.952865" target="_blank" rel="noopener noreferrer" class="poi-chip poi-chip-externo">
+                                <i class="bi bi-box-arrow-up-right"></i> Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <footer class="footer">
+                <div class="footer-contenido">
+                    <div class="footer-bloque">
+                        <strong>Biblioteca Tecsup · CubiTec</strong>
+                        <p>Sistema web de reserva de cubículos de estudio grupal para estudiantes de Tecsup.</p>
+                    </div>
+                    <div class="footer-bloque separado">
+                        <strong>Ubicación y Horario</strong>
+                        <p>Pabellón Central</p>
+                        <p>Lunes a Viernes: 8:00 a 22:00</p>
+                    </div>
+                    <div class="footer-bloque separado">
+                        <strong>Reglas rápidas</strong>
+                        <p>Capacidad: hasta 6 personas por cubículo</p>
+                        <p>Tolerancia de ingreso: 10 minutos</p>
+                    </div>
+                </div>
+                <div class="footer-abajo">
+                    <div class="footer-marca">
+                        <span>TECSUP</span>
+                        <small>© 2026 CubiTec · Reservas de la Biblioteca Tecsup</small>
+                    </div>
+                    <div class="footer-redes">
+                        <span class="titulo-redes">Encuéntranos en redes sociales</span>
+                        <div class="enlaces-redes">
+                            <a href="https://www.facebook.com/tecsup" target="_blank" rel="noopener noreferrer" class="red-social-icono" aria-label="Facebook Tecsup" title="Facebook Tecsup">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://x.com/tecsup_pe" target="_blank" rel="noopener noreferrer" class="red-social-icono" aria-label="X (Twitter) Tecsup" title="X Tecsup">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/school/tecsup/" target="_blank" rel="noopener noreferrer" class="red-social-icono" aria-label="LinkedIn Tecsup" title="LinkedIn Tecsup">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="https://www.tecsup.edu.pe/libro-reclamaciones/" target="_blank" rel="noopener noreferrer" class="btn-libro-reclamaciones" aria-label="Libro de Reclamaciones Tecsup" title="Libro de Reclamaciones">
+                                <span class="libro-texto">Libro de<br>Reclamaciones</span>
+                                <svg class="libro-icono" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M32 10C25 5 12 4 4 6V29C12 27 25 28 32 33C39 28 52 27 60 29V6C52 4 39 5 32 10Z" fill="#ffffff" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M32 10V33" stroke="#64748b" stroke-width="2"/>
+                                    <path d="M2 29L32 34L62 29" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10 11C16 10 23 11 28 14M10 16C16 15 23 16 28 19M10 21C16 20 23 21 28 24" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>
+                                    <path d="M54 11C48 10 41 11 36 14M54 16C48 15 41 16 36 19M54 21C48 20 41 21 36 24" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <div id="modal-cerrar" class="modal fade" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="titulo-cerrar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content aviso-tarjeta">
+                <h2 id="titulo-cerrar" class="modal-title aviso-titulo">¿Cerrar sesión?</h2>
+                <p class="modal-body aviso-texto">Tus reservas siguen guardadas. Para verlas de nuevo tendrás que iniciar sesión.</p>
+                <div class="modal-footer aviso-acciones">
+                    <button type="button" id="btn-cancelar-cerrar" class="btn-aviso btn-aviso-borde" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" id="btn-confirmar-cerrar" class="btn-aviso">Cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/cubitec.js"></script>
+</body>
+</html>
